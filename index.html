@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LGBLC – Learners Generation Bible & Leadership Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pur:#5B21B6;--pur-d:#3B0764;--pur-l:#7C3AED;
+  --gold:#F59E0B;--gold-l:#FCD34D;
+  --green:#059669;--sky:#0EA5E9;
+  --dark:#0F0A1E;--mid:#374151;--light:#9CA3AF;
+  --white:#FFFFFF;--bg:#F5F3FF;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--dark);background:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:var(--pur-l);border-radius:3px}
+
+/* UTILITY */
+.container{max-width:1160px;margin:0 auto;padding:0 24px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:16px}
+.tag-purple{background:rgba(91,33,182,.1);color:var(--pur-l)}
+.tag-gold{background:rgba(245,158,11,.12);color:#92400E}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.2;margin-bottom:14px}
+.sec-sub{font-size:1.05rem;color:var(--mid);line-height:1.8;max-width:580px}
+.sec-center{text-align:center}.sec-center .sec-sub{margin:0 auto}
+section{padding:88px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border:none;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;font-family:'DM Sans',sans-serif;text-decoration:none;white-space:nowrap}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#D97706);color:#fff;box-shadow:0 8px 24px rgba(245,158,11,.4)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(245,158,11,.5)}
+.btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;box-shadow:0 8px 24px rgba(37,211,102,.35)}
+.btn-wa:hover{transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(135deg,var(--pur-l),var(--pur));color:#fff;box-shadow:0 8px 24px rgba(91,33,182,.35)}
+.btn-primary:hover{transform:translateY(-3px)}
+.btn-sm{padding:10px 22px;font-size:.88rem}
+
+/* SIMPLE STATIC HEADER */
+.site-header{background:rgba(59,7,100,.96);padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.06)}
+.header-inner{max-width:1160px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-badge{width:46px;height:46px;background:linear-gradient(135deg,var(--gold),#D97706);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:#fff;line-height:1.1}
+.logo-sub{font-size:9px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+.header-btns{display:flex;gap:10px;align-items:center}
+
+/* HERO */
+.hero{background:linear-gradient(145deg,#0F0A1E 0%,#1E0A3C 40%,#2D1B69 100%);padding:70px 24px 80px;position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px)}
+.o1{width:500px;height:500px;background:rgba(124,58,237,.22);top:-80px;right:-60px}
+.o2{width:350px;height:350px;background:rgba(245,158,11,.12);bottom:-60px;left:-40px}
+.o3{width:220px;height:220px;background:rgba(14,165,233,.1);top:35%;left:42%}
+.hero-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:700;color:#FCD34D;letter-spacing:1px;text-transform:uppercase;margin-bottom:22px}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,5vw,4rem);font-weight:900;color:#fff;line-height:1.15;margin-bottom:20px}
+.hero-title span{background:linear-gradient(135deg,var(--gold),#FCD34D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.7);line-height:1.85;margin-bottom:36px;max-width:480px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+
+/* HERO SCENE ILLUSTRATION */
+.hero-scene{position:relative;height:460px;width:100%;display:flex;align-items:center;justify-content:center}
+.scene-bg{position:absolute;inset:0;background:linear-gradient(145deg,#1a0533 0%,#2d1264 50%,#0d1f5c 100%);border-radius:28px;overflow:hidden}
+.scene-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(245,158,11,.25) 0%,transparent 65%)}
+/* Stars in scene */
+.sstar{position:absolute;animation:twinkle 2.5s ease-in-out infinite;color:#FCD34D}
+@keyframes twinkle{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.ss1{top:8%;left:10%;font-size:1.1rem;animation-delay:0s}
+.ss2{top:12%;left:30%;font-size:.7rem;animation-delay:.4s}
+.ss3{top:6%;left:55%;font-size:.9rem;animation-delay:.8s}
+.ss4{top:15%;left:75%;font-size:.6rem;animation-delay:.2s}
+.ss5{top:18%;right:8%;font-size:1rem;animation-delay:1s}
+.ss6{top:38%;left:6%;font-size:.6rem;animation-delay:.6s}
+.ss7{bottom:22%;right:10%;font-size:.8rem;animation-delay:1.2s}
+.ss8{bottom:30%;left:14%;font-size:.5rem;animation-delay:.9s}
+.ss9{top:28%;left:88%;font-size:.6rem;animation-delay:.3s}
+.ss10{bottom:18%;left:72%;font-size:.7rem;animation-delay:.7s}
+/* Light beam */
+.scene-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:180px;height:65%;background:linear-gradient(to bottom,rgba(245,158,11,.55) 0%,rgba(245,158,11,.1) 70%,transparent 100%);clip-path:polygon(35% 0%,65% 0%,90% 100%,10% 100%);pointer-events:none}
+/* Dove */
+.scene-dove{position:absolute;font-size:2.4rem;animation:doveFloat 4s ease-in-out infinite}
+.dv1{top:20%;left:15%;animation-delay:0s}
+.dv2{top:16%;right:18%;animation-delay:1.5s}
+@keyframes doveFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+/* Main Bible card */
+.scene-bible-card{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);border:2px solid rgba(245,158,11,.4);border-radius:24px;padding:28px 36px;text-align:center;box-shadow:0 0 60px rgba(245,158,11,.25),0 20px 60px rgba(0,0,0,.4);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 60px rgba(245,158,11,.25),0 20px 60px rgba(0,0,0,.4)}50%{box-shadow:0 0 90px rgba(245,158,11,.45),0 20px 80px rgba(0,0,0,.5)}}
+.scene-bible-emoji{font-size:4.5rem;display:block;margin-bottom:10px;filter:drop-shadow(0 0 20px rgba(245,158,11,.8))}
+.scene-bible-text{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.95);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.scene-bible-verse{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:4px;font-style:italic}
+/* Child figures */
+.scene-child{position:absolute;text-align:center;animation:childBounce 3s ease-in-out infinite}
+@keyframes childBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sc1{bottom:12%;left:12%;animation-delay:0s}
+.sc2{bottom:12%;right:12%;animation-delay:.6s}
+.sc3{bottom:18%;left:38%;animation-delay:1.2s}
+.child-emoji{font-size:2.6rem;display:block}
+.child-glow{width:40px;height:8px;background:rgba(245,158,11,.3);border-radius:50%;margin:4px auto 0;filter:blur(4px)}
+/* Floating mini badges */
+.scene-badge{position:absolute;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:8px 16px;display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;animation:badgeFloat 4s ease-in-out infinite}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sb1{top:30%;left:4%;animation-delay:.5s}
+.sb2{top:42%;right:3%;animation-delay:1.5s}
+.sb3{bottom:38%;left:3%;animation-delay:2s}
+/* Rainbow */
+.scene-rainbow{position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,rgba(99,102,241,.15) 0%,transparent 100%);border-radius:0 0 28px 28px}
+
+/* MISSION */
+.mission{background:var(--white)}
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.mc{border-radius:24px;padding:36px 28px;border:1px solid transparent;transition:all .3s;position:relative;overflow:hidden}
+.mc:hover{transform:translateY(-6px)}
+.mc-1{background:linear-gradient(145deg,#F5F3FF,#EDE9FE);border-color:#DDD6FE}.mc-1:hover{box-shadow:0 24px 60px rgba(91,33,182,.18)}
+.mc-2{background:linear-gradient(145deg,#FFFBEB,#FEF3C7);border-color:#FDE68A}.mc-2:hover{box-shadow:0 24px 60px rgba(245,158,11,.2)}
+.mc-3{background:linear-gradient(145deg,#F0FDF4,#DCFCE7);border-color:#BBF7D0}.mc-3:hover{box-shadow:0 24px 60px rgba(5,150,105,.15)}
+.mc-img{height:160px;border-radius:16px;margin-bottom:20px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;overflow:hidden}
+.mc-img-1{background:linear-gradient(135deg,#4C1D95,#7C3AED);box-shadow:0 8px 24px rgba(91,33,182,.3)}
+.mc-img-2{background:linear-gradient(135deg,#92400E,#D97706);box-shadow:0 8px 24px rgba(245,158,11,.3)}
+.mc-img-3{background:linear-gradient(135deg,#065F46,#059669);box-shadow:0 8px 24px rgba(5,150,105,.3)}
+.mc-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.2),transparent 60%)}
+.mc-img-emoji{position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.mc h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:12px}
+.mc-1 h3{color:var(--pur)}.mc-2 h3{color:#92400E}.mc-3 h3{color:#065F46}
+.mc p{color:var(--mid);line-height:1.8;font-size:.93rem}
+
+/* PILLARS */
+.pillars{background:linear-gradient(145deg,#0F0A1E,#1E0A3C)}
+.pillars .sec-title{color:#fff}
+.pillars .sec-sub{color:rgba(255,255,255,.6)}
+.pillars-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+.pc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px 24px;transition:all .3s;cursor:default}
+.pc:hover{background:rgba(255,255,255,.1);transform:translateY(-6px);border-color:rgba(245,158,11,.4);box-shadow:0 20px 50px rgba(245,158,11,.15)}
+.pc-img{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:18px;position:relative;overflow:hidden}
+.pc-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 70%)}
+.pi-1{background:linear-gradient(135deg,#4C1D95,#6D28D9)}
+.pi-2{background:linear-gradient(135deg,#78350F,#B45309)}
+.pi-3{background:linear-gradient(135deg,#065F46,#047857)}
+.pi-4{background:linear-gradient(135deg,#0C4A6E,#075985)}
+.pc-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:10px;display:block}
+.pc h3{font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:9px}
+.pc p{font-size:.86rem;color:rgba(255,255,255,.6);line-height:1.75}
+
+/* GALLERY */
+.gallery{background:var(--bg)}
+.gallery-filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px;margin-bottom:48px}
+.filter-btn{padding:9px 22px;border:2px solid #E5E7EB;border-radius:50px;background:var(--white);color:var(--mid);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .25s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover{border-color:var(--pur-l);color:var(--pur-l)}
+.filter-btn.active{background:var(--pur-l);border-color:var(--pur-l);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.35)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* GALLERY ITEM SCENES */
+.gal-item{border-radius:22px;overflow:hidden;cursor:pointer;position:relative;height:260px;box-shadow:0 8px 28px rgba(0,0,0,.15);transition:all .35s}
+.gal-item:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.gal-item:hover .gal-overlay{opacity:1;transform:translateY(0)}
+.gal-scene{width:100%;height:100%;position:relative;overflow:hidden}
+.gal-scene-bg{position:absolute;inset:0}
+.gal-scene-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:120px;height:120px;border-radius:50%;filter:blur(35px);opacity:.7}
+.gal-main-emoji{position:absolute;font-size:3.8rem;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2;filter:drop-shadow(0 6px 18px rgba(0,0,0,.5));transition:transform .3s}
+.gal-item:hover .gal-main-emoji{transform:translate(-50%,-65%) scale(1.1)}
+.gal-deco{position:absolute;z-index:1;transition:all .4s}
+.gal-item:hover .gal-deco{opacity:.9}
+.gal-label{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,transparent 100%);z-index:3}
+.gal-label-title{font-weight:700;font-size:.9rem;color:#fff;display:block}
+.gal-label-cat{font-size:.7rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.gal-overlay{position:absolute;inset:0;background:rgba(15,10,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;opacity:0;transform:translateY(8px);transition:all .3s;padding:24px;text-align:center;z-index:10;border-radius:22px}
+.gal-overlay h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;margin:0}
+.gal-overlay p{font-size:.82rem;color:rgba(255,255,255,.8);line-height:1.6}
+.gal-overlay-btn{background:var(--gold);color:#fff;border:none;padding:8px 20px;border-radius:50px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s}
+.gal-overlay-btn:hover{background:var(--gold-l);transform:scale(1.05)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lb-card{background:var(--white);border-radius:24px;overflow:hidden;max-width:500px;width:100%;box-shadow:0 40px 100px rgba(0,0,0,.6);animation:lbIn .35s ease-out}
+@keyframes lbIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.lb-img-wrap{height:260px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lb-scene-emoji{font-size:5.5rem;position:relative;z-index:2;filter:drop-shadow(0 8px 20px rgba(0,0,0,.4))}
+.lb-body{padding:28px}
+.lb-cat{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--bg);color:var(--pur-l);padding:4px 14px;border-radius:50px;margin-bottom:12px}
+.lb-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:10px;color:var(--dark)}
+.lb-body p{font-size:.92rem;color:var(--mid);line-height:1.75;margin-bottom:22px}
+.lb-close{width:100%;padding:12px;border:none;border-radius:12px;background:#F3F4F6;color:var(--dark);font-weight:700;font-size:.93rem;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.lb-close:hover{background:#E5E7EB}
+
+/* BENEFITS */
+.benefits{background:var(--white)}
+.benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.bcard{background:var(--bg);border-radius:20px;padding:32px 22px;text-align:center;transition:all .3s;border-bottom:4px solid transparent;cursor:default}
+.bcard:hover{transform:translateY(-7px);box-shadow:0 24px 60px rgba(0,0,0,.1)}
+.bcard:nth-child(1):hover{border-color:var(--pur-l)}.bcard:nth-child(2):hover{border-color:var(--gold)}.bcard:nth-child(3):hover{border-color:var(--green)}.bcard:nth-child(4):hover{border-color:var(--sky)}
+.bcard-img{height:140px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;margin-bottom:18px;position:relative;overflow:hidden}
+.bcard-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),transparent 65%)}
+.bi-1{background:linear-gradient(135deg,#4C1D95,#7C3AED)}.bi-2{background:linear-gradient(135deg,#78350F,#D97706)}.bi-3{background:linear-gradient(135deg,#065F46,#059669)}.bi-4{background:linear-gradient(135deg,#0C4A6E,#0EA5E9)}
+.bcard-emoji{position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.bcard h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark);margin-bottom:10px}
+.bcard p{font-size:.88rem;color:var(--mid);line-height:1.75}
+
+/* PROGRAM */
+.program{background:linear-gradient(145deg,#0F0A1E,#1E0A3C)}
+.program .sec-title{color:#fff}.program .sec-sub{color:rgba(255,255,255,.65)}
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.pgcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px 22px;transition:all .3s;cursor:default}
+.pgcard:hover{background:rgba(255,255,255,.12);transform:translateY(-5px);border-color:rgba(245,158,11,.3)}
+.pgcard-img{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:16px;position:relative;overflow:hidden}
+.pgcard-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.15),transparent 70%)}
+.pg1{background:linear-gradient(135deg,#1e0a3c,#5B21B6)}.pg2{background:linear-gradient(135deg,#78350F,#B45309)}.pg3{background:linear-gradient(135deg,#0C4A6E,#0369A1)}.pg4{background:linear-gradient(135deg,#065F46,#047857)}.pg5{background:linear-gradient(135deg,#831843,#BE185D)}.pg6{background:linear-gradient(135deg,#7C2D12,#B45309)}
+.pgcard-emoji{position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.pgcard h4{font-family:'Playfair Display',serif;font-size:1.05rem;color:#fff;margin-bottom:8px}
+.pgcard p{font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.75}
+.prog-info-bar{margin-top:44px;background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(245,158,11,.05));border:1px solid rgba(245,158,11,.25);border-radius:20px;padding:32px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pib-item{display:flex;align-items:center;gap:12px}
+.pib-icon{width:44px;height:44px;background:rgba(245,158,11,.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.pib-text strong{display:block;font-size:.9rem;font-weight:600;color:#fff}
+.pib-text span{font-size:.8rem;color:rgba(255,255,255,.6)}
+
+/* CONTACT */
+.contact{background:var(--bg);padding:90px 0}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.ccard{background:var(--white);border-radius:24px;padding:40px 28px;text-align:center;cursor:pointer;transition:all .3s;box-shadow:0 8px 28px rgba(0,0,0,.07);border:2px solid transparent}
+.ccard:hover{transform:translateY(-8px)}
+.ccard-wa:hover{border-color:#25D366;box-shadow:0 24px 60px rgba(37,211,102,.2)}
+.ccard-mail:hover{border-color:var(--pur-l);box-shadow:0 24px 60px rgba(124,58,237,.2)}
+.ccard-phone:hover{border-color:var(--sky);box-shadow:0 24px 60px rgba(14,165,233,.15)}
+.ccard-icon-wrap{height:120px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;margin-bottom:20px;position:relative;overflow:hidden}
+.ccard-icon-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.2),transparent 65%)}
+.ci-wa{background:linear-gradient(135deg,#075e54,#25D366)}.ci-mail{background:linear-gradient(135deg,#3B0764,#7C3AED)}.ci-phone{background:linear-gradient(135deg,#0C4A6E,#0EA5E9)}
+.ccard-icon-emoji{position:relative;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.ccard h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--dark);margin-bottom:8px}
+.ccard p{font-size:.9rem;color:var(--mid);line-height:1.7;margin-bottom:14px}
+.ccard-link{display:block;font-weight:700;font-size:.88rem;margin-bottom:20px;word-break:break-all}
+.ccard-wa .ccard-link{color:#25D366}.ccard-mail .ccard-link{color:var(--pur-l)}.ccard-phone .ccard-link{color:var(--sky)}
+
+/* FOOTER */
+footer{background:#060310;padding:60px 24px 28px;color:#fff}
+.footer-top{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;margin-bottom:44px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.07)}
+.foot-brand p{font-size:.9rem;color:rgba(255,255,255,.55);line-height:1.85;max-width:300px;margin:16px 0 22px}
+.foot-links h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:16px}
+.foot-links a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.88rem;margin-bottom:9px;transition:color .2s}
+.foot-links a:hover{color:var(--gold)}
+.footer-verse{max-width:1160px;margin:0 auto 28px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:14px;padding:20px 28px;text-align:center}
+.footer-verse p{font-style:italic;color:rgba(255,255,255,.7);font-size:.93rem;line-height:1.75}
+.footer-bottom{max-width:1160px;margin:0 auto;text-align:center;color:rgba(255,255,255,.3);font-size:.83rem;padding-top:20px;border-top:1px solid rgba(255,255,255,.06)}
+
+/* WHATSAPP FLOAT */
+.wa-float{position:fixed;bottom:28px;right:28px;width:60px;height:60px;background:linear-gradient(135deg,#25D366,#128C7E);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 8px 28px rgba(37,211,102,.55);z-index:999;text-decoration:none;transition:all .3s;animation:waPulse 2.5s ease-in-out infinite}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 14px 40px rgba(37,211,102,.7)}
+@keyframes waPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* SCROLL ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .pillars-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-scene{height:320px;margin-bottom:8px;order:-1}
+  .mission-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .prog-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .prog-info-bar{flex-direction:column;gap:18px}
+  .header-btns .btn-primary{display:none}
+}
+@media(max-width:600px){
+  .benefits-grid{grid-template-columns:1fr}
+  .pillars-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .header-btns{gap:6px}
+}
+</style>
+</head>
+<body>
+
+<!-- SIMPLE STATIC HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="logo">
+      <div class="logo-badge">⚡</div>
+      <div>
+        <div class="logo-name">LGBLC</div>
+        <div class="logo-sub">Bible &amp; Leadership Club</div>
+      </div>
+    </a>
+    <div class="header-btns">
+      <a href="#contact" class="btn btn-primary btn-sm">Join Us</a>
+      <a href="https://wa.me/2348062518773" class="btn btn-wa btn-sm" target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-orb o3"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">⚡ Raising the Next Generation</div>
+      <h1 class="hero-title">Growing Children Who <span>Love God</span> &amp; Lead with Faith</h1>
+      <p class="hero-sub">A Spirit-filled community where children discover the Bible, find their identity in Christ, and become powerful young leaders — full of joy and purpose.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-gold">Join Our Community ⚡</a>
+        <a href="https://wa.me/2348062518773" class="btn btn-wa" target="_blank">💬 Chat on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ILLUSTRATED HERO SCENE -->
+    <div class="hero-scene">
+      <div class="scene-bg">
+        <!-- Stars -->
+        <span class="sstar ss1">✦</span><span class="sstar ss2">·</span><span class="sstar ss3">✦</span>
+        <span class="sstar ss4">·</span><span class="sstar ss5">✦</span><span class="sstar ss6">·</span>
+        <span class="sstar ss7">✦</span><span class="sstar ss8">·</span><span class="sstar ss9">·</span>
+        <span class="sstar ss10">✦</span>
+        <!-- Light beam from top -->
+        <div class="scene-beam"></div>
+        <!-- Doves -->
+        <span class="scene-dove dv1">🕊️</span>
+        <span class="scene-dove dv2">🕊️</span>
+        <!-- Floating mini badges -->
+        <div class="scene-badge sb1" style="animation-delay:.5s">❤️ God Loves You</div>
+        <div class="scene-badge sb2" style="animation-delay:1.5s">📖 Bible Time!</div>
+        <div class="scene-badge sb3" style="animation-delay:2s">⭐ You Are Chosen</div>
+        <!-- Main Bible card -->
+        <div class="scene-bible-card">
+          <span class="scene-bible-emoji">📖</span>
+          <div class="scene-bible-text">God's Word</div>
+          <div class="scene-bible-verse">"The truth will set you free" — John 8:32</div>
+        </div>
+        <!-- Children around the Bible -->
+        <div class="scene-child sc1"><span class="child-emoji">👧🏾</span><div class="child-glow"></div></div>
+        <div class="scene-child sc2"><span class="child-emoji">👦🏿</span><div class="child-glow"></div></div>
+        <div class="scene-child sc3"><span class="child-emoji">🙌🏾</span><div class="child-glow"></div></div>
+        <!-- Rainbow glow at bottom -->
+        <div class="scene-rainbow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="mission">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-purple">Our Foundation</div>
+      <h2 class="sec-title">Mission, Vision &amp; Commitment</h2>
+      <p class="sec-sub">We exist to nurture the nature and character of God in every child — raising a generation grounded in truth and led by the Holy Spirit.</p>
+    </div>
+    <div class="mission-grid">
+      <div class="mc mc-1 fade-in">
+        <div class="mc-img mc-img-1">
+          <span class="mc-img-emoji">🏫✨</span>
+        </div>
+        <h3>Our Goal</h3>
+        <p>To nurture the character of God inherent in every child through the knowledge of God's Word, the practice of His presence, and the infilling of the Holy Spirit — from childhood through their teenage years.</p>
+      </div>
+      <div class="mc mc-2 fade-in">
+        <div class="mc-img mc-img-2">
+          <span class="mc-img-emoji">💪🔥</span>
+        </div>
+        <h3>Our Commitment</h3>
+        <p>Equipping children with inner strength to face the world from God's presence — becoming spiritually aware, emotionally stable, and internally disciplined in all areas of life.</p>
+      </div>
+      <div class="mc mc-3 fade-in">
+        <div class="mc-img mc-img-3">
+          <span class="mc-img-emoji">⚔️🛡️</span>
+        </div>
+        <h3>Our Focus</h3>
+        <p>Raising children grounded in truth, led by the Holy Spirit, secure in their identity, and empowered to stand as light in their generation — equipped for spiritual warfare and kingdom impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section id="pillars" class="pillars">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-gold">Core Framework</div>
+      <h2 class="sec-title">Our Four Pillars</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.65)">Building unshakeable foundations in every child through these four essential areas of growth.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pc fade-in">
+        <div class="pc-img pi-1"><span class="pc-img-emoji" style="position:relative;z-index:1;font-size:2.8rem">🌟🧠</span></div>
+        <span class="pc-num">01</span>
+        <h3>Spiritual Awareness</h3>
+        <p>Understanding who God is, who they are in Christ, and the reality of the spiritual realm. Children learn to recognise God's presence and voice every day.</p>
+      </div>
+      <div class="pc fade-in">
+        <div class="pc-img pi-2"><span style="position:relative;z-index:1;font-size:2.8rem">📖⭐</span></div>
+        <span class="pc-num">02</span>
+        <h3>Biblical Foundation</h3>
+        <p>Deep knowledge of God's Word as the authentic weapon of truth. Children memorise, study, and apply Scripture to navigate life with wisdom and confidence.</p>
+      </div>
+      <div class="pc fade-in">
+        <div class="pc-img pi-3"><span style="position:relative;z-index:1;font-size:2.8rem">💚🤗</span></div>
+        <span class="pc-num">03</span>
+        <h3>Emotional Stability</h3>
+        <p>Developing healthy emotional responses rooted in God's truth. Building resilience, confidence, and healthy relationships through Christ-centred values.</p>
+      </div>
+      <div class="pc fade-in">
+        <div class="pc-img pi-4"><span style="position:relative;z-index:1;font-size:2.8rem">🏆🎯</span></div>
+        <span class="pc-num">04</span>
+        <h3>Internal Discipline</h3>
+        <p>Cultivating self-control, integrity, and character. Teaching children to make wise, Spirit-led decisions guided by God's Word and a heart after His purpose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-gold">Moments of Growth</div>
+      <h2 class="sec-title">See Our Children Flourishing</h2>
+      <p class="sec-sub">A vibrant glimpse into the world of LGBLC — faith, laughter, learning, and God's presence in every moment.</p>
+    </div>
+    <div class="gallery-filters">
+      <button class="filter-btn active" onclick="filterGal('all',this)">All Moments</button>
+      <button class="filter-btn" onclick="filterGal('worship',this)">Worship</button>
+      <button class="filter-btn" onclick="filterGal('learning',this)">Learning</button>
+      <button class="filter-btn" onclick="filterGal('community',this)">Community</button>
+      <button class="filter-btn" onclick="filterGal('events',this)">Events</button>
+    </div>
+    <div class="gallery-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLbOutside(event)">
+  <div class="lb-card">
+    <div class="lb-img-wrap" id="lbImgWrap">
+      <div id="lbDeco" style="position:absolute;inset:0"></div>
+      <span class="lb-scene-emoji" id="lbEmoji"></span>
+    </div>
+    <div class="lb-body">
+      <div class="lb-cat" id="lbCat"></div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+      <button class="lb-close" onclick="closeLightbox()">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHY JOIN -->
+<section id="why" class="benefits">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-purple">Our Difference</div>
+      <h2 class="sec-title">Why Join LGBLC?</h2>
+      <p class="sec-sub">What sets our community apart and why families across Nigeria choose to grow with us.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="bcard fade-in">
+        <div class="bcard-img bi-1"><span class="bcard-emoji">🛡️⚡</span></div>
+        <h3>Spiritual Protection</h3>
+        <p>Children learn to recognise spiritual warfare, equip themselves with God's truth, and stand firm in the full armour of God every day.</p>
+      </div>
+      <div class="bcard fade-in">
+        <div class="bcard-img bi-2"><span class="bcard-emoji">🔥✨</span></div>
+        <h3>Holy Spirit Infilling</h3>
+        <p>We create intentional space for the Holy Spirit to work, transform, and empower children's hearts, minds, and callings.</p>
+      </div>
+      <div class="bcard fade-in">
+        <div class="bcard-img bi-3"><span class="bcard-emoji">👑💛</span></div>
+        <h3>Identity in Christ</h3>
+        <p>Children discover their true identity in Jesus — building unshakeable confidence, secure purpose, and freedom from comparison.</p>
+      </div>
+      <div class="bcard fade-in">
+        <div class="bcard-img bi-4"><span class="bcard-emoji">🌟🌍</span></div>
+        <h3>Generational Impact</h3>
+        <p>Raising children who shine God's light and positively influence their entire generation toward truth, love, and kingdom values.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="program">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-gold">How We Run</div>
+      <h2 class="sec-title">Our Programme</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.65)">Structured, Spirit-filled sessions designed for growth, leadership, and deep encounter with God.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg1"><span class="pgcard-emoji">🙏🎵</span></div>
+        <h4>Worship &amp; Prayer</h4>
+        <p>Setting aside time to connect with God's presence and intercede for family, community, and the world.</p>
+      </div>
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg2"><span class="pgcard-emoji">📖⭐</span></div>
+        <h4>Biblical Teaching</h4>
+        <p>Deep, engaging dives into Scripture — character studies and God's perspective on real life challenges.</p>
+      </div>
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg3"><span class="pgcard-emoji">💬🤔</span></div>
+        <h4>Spiritual Discussions</h4>
+        <p>A safe space for children to ask bold questions and explore their personal faith journey without judgement.</p>
+      </div>
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg4"><span class="pgcard-emoji">🏆🌟</span></div>
+        <h4>Leadership Training</h4>
+        <p>Developing character, decision-making skills, and courage to be God's light in their schools and homes.</p>
+      </div>
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg5"><span class="pgcard-emoji">🤝❤️</span></div>
+        <h4>Community Building</h4>
+        <p>Creating supportive friendships where children encourage and grow together in genuine faith and love.</p>
+      </div>
+      <div class="pgcard fade-in">
+        <div class="pgcard-img pg6"><span class="pgcard-emoji">⚡🛡️</span></div>
+        <h4>Spiritual Warfare</h4>
+        <p>Understanding the battle — equipping children with truth and the full armour of God for daily victory.</p>
+      </div>
+    </div>
+    <div class="prog-info-bar fade-in">
+      <div class="pib-item"><div class="pib-icon">📅</div><div class="pib-text"><strong>Friday Sessions</strong><span>Online via Google Meet</span></div></div>
+      <div class="pib-item"><div class="pib-icon">🏫</div><div class="pib-text"><strong>Saturday Sessions</strong><span>Onsite — In-Person</span></div></div>
+      <div class="pib-item"><div class="pib-icon">🎥</div><div class="pib-text"><strong>Recordings Available</strong><span>Never miss a session</span></div></div>
+      <div class="pib-item"><div class="pib-icon">👦</div><div class="pib-text"><strong>Ages 5 &amp; Above</strong><span>All children welcome</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="sec-center fade-in">
+      <div class="tag tag-purple">Connect With Us</div>
+      <h2 class="sec-title">Join Our Community</h2>
+      <p class="sec-sub">Ready to see your child grow in faith and leadership? Reach out — we'd love to welcome your family into LGBLC today.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="ccard ccard-wa fade-in" onclick="window.open('https://wa.me/2348062518773','_blank')">
+        <div class="ccard-icon-wrap ci-wa"><span class="ccard-icon-emoji">💬</span></div>
+        <h3>WhatsApp</h3>
+        <p>Send us a quick message. We respond fast and will answer all questions about the programme.</p>
+        <a class="ccard-link" href="https://wa.me/2348062518773" target="_blank" onclick="event.stopPropagation()">+234 806 251 8773</a>
+        <a href="https://wa.me/2348062518773" class="btn btn-wa btn-sm" target="_blank" onclick="event.stopPropagation()">💬 Start Chat Now</a>
+      </div>
+      <div class="ccard ccard-mail fade-in" onclick="window.location.href='mailto:LearnersgenerationBLC@gmail.com'">
+        <div class="ccard-icon-wrap ci-mail"><span class="ccard-icon-emoji">📧</span></div>
+        <h3>Email Us</h3>
+        <p>Send a detailed enquiry about registration, programme schedules, or partnership opportunities.</p>
+        <a class="ccard-link" href="mailto:LearnersgenerationBLC@gmail.com" onclick="event.stopPropagation()">LearnersgenerationBLC@gmail.com</a>
+        <a href="mailto:LearnersgenerationBLC@gmail.com" class="btn btn-primary btn-sm" onclick="event.stopPropagation()">📧 Send Email</a>
+      </div>
+      <div class="ccard ccard-phone fade-in" onclick="window.location.href='tel:+2348062518773'">
+        <div class="ccard-icon-wrap ci-phone"><span class="ccard-icon-emoji">📱</span></div>
+        <h3>Call Us</h3>
+        <p>Prefer to speak with someone directly? Give us a call and our team will be happy to guide you.</p>
+        <a class="ccard-link" href="tel:+2348062518773" onclick="event.stopPropagation()">+234 806 251 8773</a>
+        <a href="tel:+2348062518773" class="btn btn-sm" style="background:linear-gradient(135deg,#0EA5E9,#0369A1);color:#fff;box-shadow:0 8px 24px rgba(14,165,233,.35)" onclick="event.stopPropagation()">📱 Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="foot-brand">
+      <a href="#home" class="logo">
+        <div class="logo-badge">⚡</div>
+        <div><div class="logo-name">LGBLC</div><div class="logo-sub">Bible &amp; Leadership Club</div></div>
+      </a>
+      <p>Raising spiritually aware, emotionally stable, and internally disciplined children who stand as light in their generation for God's glory.</p>
+      <a href="https://wa.me/2348062518773" class="btn btn-wa btn-sm" target="_blank">💬 Join WhatsApp Group</a>
+    </div>
+    <div class="foot-links">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#mission">Our Mission</a>
+      <a href="#pillars">Our Pillars</a>
+      <a href="#program">Programme</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#why">Why Join</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-links">
+      <h4>Get In Touch</h4>
+      <a href="https://wa.me/2348062518773" target="_blank">💬 WhatsApp Chat</a>
+      <a href="mailto:LearnersgenerationBLC@gmail.com">📧 Send Email</a>
+      <a href="tel:+2348062518773">📱 +234 806 251 8773</a>
+    </div>
+  </div>
+  <div class="footer-verse" style="max-width:1160px;margin:0 auto 28px">
+    <p>"The word of God is alive and active. Sharper than any double-edged sword..." — <strong>Hebrews 4:12</strong></p>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 Learners Generation Bible and Leadership Club · All rights reserved · Built with faith &amp; purpose ⚡</p>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/2348062518773" class="wa-float" target="_blank" title="Chat with LGBLC on WhatsApp">💬</a>
+
+<script>
+/* ─── GALLERY DATA ─── */
+const GAL = [
+  {id:1,cat:'worship',title:'Worship & Prayer',desc:'Children lifting hearts and voices to God in powerful praise and intercession — experiencing His presence in a real and tangible way.',emoji:'🙏',extra:['🎵','✨','🕊️','🌟'],bg:'linear-gradient(145deg,#1a0540,#4C1D95,#6D28D9)',glow:'rgba(109,40,217,.8)'},
+  {id:2,cat:'learning',title:'Bible Adventure',desc:'Deep, engaging dives into Scripture where children discover the living Word of God and how it applies powerfully to their lives today.',emoji:'📖',extra:['⭐','💡','✨','🔍'],bg:'linear-gradient(145deg,#451a00,#78350F,#B45309)',glow:'rgba(180,83,9,.8)'},
+  {id:3,cat:'community',title:"God's Family",desc:'Building Christ-centred bonds and friendships that last a lifetime — iron sharpening iron as children grow together in love and faith.',emoji:'🤝',extra:['❤️','🌈','👐','💚'],bg:'linear-gradient(145deg,#022c22,#065F46,#059669)',glow:'rgba(5,150,105,.8)'},
+  {id:4,cat:'events',title:'Praise Celebration',desc:'Unforgettable moments of spiritual celebration, joyful milestones, and powerful encounters with God that children carry in their hearts forever.',emoji:'🎉',extra:['🎊','🎈','✨','🏆'],bg:'linear-gradient(145deg,#4a044e,#831843,#BE185D)',glow:'rgba(190,24,93,.8)'},
+  {id:5,cat:'learning',title:'Discovery Zone',desc:'Creative, hands-on ways to discover Biblical truths that stick — from role-plays to visual storytelling and exciting group challenges.',emoji:'💡',extra:['🎯','📚','🔬','⚡'],bg:'linear-gradient(145deg,#0c1a4a,#1e3a8a,#2563EB)',glow:'rgba(37,99,235,.8)'},
+  {id:6,cat:'worship',title:'Prayer Circles',desc:'Children interceding together for their families, schools, communities, and the nation — raising up a generation of young intercessors.',emoji:'✨',extra:['🙌','🕊️','🌟','💫'],bg:'linear-gradient(145deg,#1e1b4b,#312E81,#4338CA)',glow:'rgba(67,56,202,.8)'},
+  {id:7,cat:'community',title:'Team Faith',desc:'Fun, faith-building experiences where children laugh together, grow together, and discover the beautiful joy of Christian community.',emoji:'👥',extra:['🎮','⚽','🤸','💪'],bg:'linear-gradient(145deg,#082f49,#0C4A6E,#0369A1)',glow:'rgba(3,105,161,.8)'},
+  {id:8,cat:'events',title:'Young Leaders',desc:'Raising children who lead with wisdom, integrity, and God\'s character — confident, bold voices in their schools and communities.',emoji:'👑',extra:['⚡','🌟','🏅','💥'],bg:'linear-gradient(145deg,#431407,#7C2D12,#C2410C)',glow:'rgba(194,65,12,.8)'},
+];
+
+function buildGalItem(g) {
+  const positions = [
+    {top:'12%',left:'10%'},{top:'10%',right:'12%'},{bottom:'35%',left:'8%'},{bottom:'35%',right:'8%'}
+  ];
+  const decos = g.extra.slice(0,4).map((e,i) => {
+    const p = positions[i];
+    const style = Object.entries(p).map(([k,v])=>`${k}:${v}`).join(';');
+    return `<span style="position:absolute;font-size:1.4rem;${style};z-index:2;opacity:.7;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))">${e}</span>`;
+  }).join('');
+  return `
+  <div class="gal-item" onclick="openLb(${g.id})" title="${g.title}">
+    <div class="gal-scene">
+      <div class="gal-scene-bg" style="background:${g.bg}">
+        <div class="gal-scene-glow" style="background:${g.glow}"></div>
+      </div>
+      ${decos}
+      <div class="gal-main-emoji">${g.emoji}</div>
+      <div class="gal-label">
+        <span class="gal-label-title">${g.title}</span>
+        <span class="gal-label-cat">${g.cat}</span>
+      </div>
+    </div>
+    <div class="gal-overlay">
+      <div style="font-size:2.8rem;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))">${g.emoji}</div>
+      <h4>${g.title}</h4>
+      <p>${g.desc.substring(0,90)}...</p>
+      <button class="gal-overlay-btn">View Details</button>
+    </div>
+  </div>`;
+}
+
+function renderGallery(filter) {
+  const grid = document.getElementById('galGrid');
+  const items = filter === 'all' ? GAL : GAL.filter(g => g.cat === filter);
+  grid.innerHTML = items.map(buildGalItem).join('');
+}
+
+function filterGal(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+
+function openLb(id) {
+  const g = GAL.find(x => x.id === id);
+  if (!g) return;
+  document.getElementById('lbImgWrap').style.background = g.bg;
+  document.getElementById('lbDeco').innerHTML = `<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-radius:50%;background:${g.glow};filter:blur(50px);opacity:.6"></div>`;
+  document.getElementById('lbEmoji').textContent = g.emoji;
+  document.getElementById('lbCat').textContent = g.cat;
+  document.getElementById('lbTitle').textContent = g.title;
+  document.getElementById('lbDesc').textContent = g.desc;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeLbOutside(e) {
+  if (e.target.id === 'lightbox') closeLightbox();
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+/* ─── KEYBOARD CLOSE ─── */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+/* ─── INIT ─── */
+renderGallery('all');
+</script>
+</body>
+</html>
